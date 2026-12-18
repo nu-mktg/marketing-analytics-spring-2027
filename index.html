@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Marketing Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:      #1a1a1a;
+  --ink2:     #444;
+  --ink3:     #888;
+  --paper:    #fafaf7;
+  --rule:     #e0ddd6;
+  --accent:   #c0392b;
+  --accent-s: rgba(192,57,43,0.08);
+  --mono-bg:  #f0ede8;
+  --green:    #1a6640;
+  --blue:     #1a4466;
+  --gold:     #8a6200;
+  --col:      640px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── Page shell ── */
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+/* ── Masthead ── */
+.masthead {
+  padding: 4rem 0 3rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 3.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1rem;
+}
+.masthead-left {}
+.course-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+.course-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.course-sub {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink2);
+  margin-top: 0.5rem;
+}
+.masthead-meta {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--ink3);
+  line-height: 1.9;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── Getting started box ── */
+.notice {
+  background: white;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 3.5rem;
+  font-size: 0.875rem;
+  color: var(--ink2);
+}
+.notice strong { color: var(--ink); font-weight: 500; }
+.notice code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82em;
+  background: var(--mono-bg);
+  padding: 0.1em 0.4em;
+  border-radius: 2px;
+}
+
+/* ── Launch button ── */
+.launch-wrap { margin-bottom: 3.5rem; }
+.launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--ink);
+  color: white;
+  padding: 0.8rem 1.6rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background 0.15s;
+}
+.launch-btn:hover { background: #333; }
+.launch-btn .arr { font-size: 1.1em; }
+
+/* ── Section heading ── */
+.sec {
+  margin: 3.5rem 0 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.5rem;
+}
+.sec h2 {
+  font-family: 'Lora', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.sec-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--ink3);
+  letter-spacing: 0.08em;
+}
+
+/* ── Module rows ── */
+.module-list { display: flex; flex-direction: column; }
+.module-row {
+  display: grid;
+  grid-template-columns: 2.8rem 1fr auto;
+  align-items: baseline;
+  gap: 0 1.2rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.1s;
+}
+.module-row:last-child { border-bottom: none; }
+.module-row:hover { background: white; margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem; }
+.mod-scope { font-size: 0.9rem; line-height: 1.5; color: #555; margin: 0 0 1.2rem; }
+
+.mod-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--ink3);
+  padding-top: 0.15rem;
+}
+.mod-body {}
+.mod-title {
+  font-weight: 500;
+  font-size: 0.925rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+.mod-sub {
+  font-size: 0.78rem;
+  color: var(--ink3);
+}
+.mod-links {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* ── Link chips ── */
+.chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.18em 0.6em;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  white-space: nowrap;
+  opacity: 0.75;
+  transition: opacity 0.12s;
+}
+.chip:hover { opacity: 1; }
+.chip-hw   { color: var(--accent); }
+.chip-txt  { color: var(--blue); }
+.chip-csv  { color: var(--green); }
+.chip-qmd  { color: #7a4f9e; }
+.chip-qmd  { color: #7a4f9e; }
+
+/* ── Reference grid ── */
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-bottom: 0.5rem;
+}
+.ref-card {
+  background: var(--paper);
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: background 0.12s;
+}
+.ref-card:hover { background: white; }
+.ref-card-title {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+.ref-card-sub {
+  font-size: 0.77rem;
+  color: var(--ink3);
+  line-height: 1.45;
+}
+
+/* ── Footer ── */
+footer {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--ink3);
+}
+
+@media (max-width: 600px) {
+  .masthead { grid-template-columns: 1fr; }
+  .masthead-meta { text-align: left; }
+  .page { padding: 1rem 1rem 4rem; }
+  .module-row {
+    grid-template-columns: 2rem 1fr;
+    grid-template-rows: auto auto;
+  }
+  .mod-links {
+    grid-column: 2;
+    justify-content: flex-start;
+    padding-top: 0.35rem;
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-left">
+    <div class="course-tag">Course Materials</div>
+    <h1 class="course-title">Marketing Analytics</h1>
+    <div class="course-sub">Quantitative models for marketing decisions</div>
+  </div>
+  <div class="masthead-meta">
+    Northeastern University<br>
+    Fall 2026<br>
+    12 lectures &middot; L00&ndash;L11
+  </div>
+</header>
+
+<!-- NOTICE -->
+<div class="notice">
+  <strong>Getting started:</strong> Create your own private repository from the course template below,
+  install the <strong>NU-mktg-grader</strong> app on it, then open your Codespace.
+  Submit by running <code>git add . &amp;&amp; git commit -m "submit" &amp;&amp; git push</code>
+  &mdash; your score and per-question feedback arrive in your own repository as <code>hwNN/GRADE.md</code>.
+</div>
+
+<!-- LAUNCH -->
+<div class="launch-wrap">
+  <a class="launch-btn" href="https://github.com/shleeneu/marketing-analytics" target="_blank">
+    <span class="arr">▶</span> Start here — create your course repo (Python 3.11 · Jupyter · Copilot pre-installed)
+  </a>
+</div>
+
+<!-- MODULES -->
+<div class="sec">
+  <span class="sec-num">01</span>
+  <h2>Weekly Modules</h2>
+</div>
+
+<p class="mod-scope"><strong>L00&ndash;L11 are taught this term</strong> &mdash; twelve lectures,
+with <strong>hw01&ndash;hw11 graded</strong>. <strong>Homework is not handed out from this
+page</strong> &mdash; each assignment arrives in your own private course repository.</p>
+
+<div class="module-list">
+
+  <div class="module-row">
+    <span class="mod-num">L00</span>
+    <div class="mod-body">
+      <div class="mod-title">Introduction &amp; Setup</div>
+      <div class="mod-sub">Course overview · GitHub setup · Jupyter tutorial</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_00_introduction.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_00_introduction.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L01</span>
+    <div class="mod-body">
+      <div class="mod-title">Bayesian A/B Testing</div>
+      <div class="mod-sub">Beta distribution · Conjugate update · P(B&gt;A) · Credible intervals</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_01_bayesian_ab_testing.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_01_bayesian_ab_testing.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L02</span>
+    <div class="mod-body">
+      <div class="mod-title">Price Elasticity &amp; OLS</div>
+      <div class="mod-sub">OLS derivation · Log-log model · Revenue maximisation · Endogeneity</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_02_price_elasticity_ols.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_02_price_elasticity_ols.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L03</span>
+    <div class="mod-body">
+      <div class="mod-title">Marketing Mix Modelling</div>
+      <div class="mod-sub">Adstock recursion · Hill function · Marginal ROI · Budget reallocation</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_03_mmm_adstock_hill.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_03_mmm_adstock_hill.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L04</span>
+    <div class="mod-body">
+      <div class="mod-title">Survival Analysis</div>
+      <div class="mod-sub">Kaplan-Meier · Censoring · Hazard function · Cox proportional hazards</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_04_survival_analysis.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_04_survival_analysis.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L05</span>
+    <div class="mod-body">
+      <div class="mod-title">Markov Chains</div>
+      <div class="mod-sub">Transition matrix · Steady state · Absorbing states · Intervention effects</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_05_markov_chains.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_05_markov_chains.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L06</span>
+    <div class="mod-body">
+      <div class="mod-title">Multi-Touch Attribution</div>
+      <div class="mod-sub">Shapley values · n! enumeration · Efficiency axiom · Last-touch comparison</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_06_attribution.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_06_attribution.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L07</span>
+    <div class="mod-body">
+      <div class="mod-title">Uplift Modelling</div>
+      <div class="mod-sub">Potential outcomes · T-learner · CATE · Qini coefficient · Sleeping dogs</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_07_uplift_modeling.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_07_uplift_modeling.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L08</span>
+    <div class="mod-body">
+      <div class="mod-title">Customer Lifetime Value (BG/NBD)</div>
+      <div class="mod-sub">BG/NBD model · P(alive) · Gamma-Gamma · LTV:CAC ratio</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_08_clv_bgnbd.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_08_clv_bgnbd.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L09</span>
+    <div class="mod-body">
+      <div class="mod-title">Conjoint Analysis</div>
+      <div class="mod-sub">Random utility · MNL · WTP derivation · IIA · Market simulation</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_09_conjoint_mnlogit.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_09_conjoint_mnlogit.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L10</span>
+    <div class="mod-body">
+      <div class="mod-title">Demand Forecasting (Prophet)</div>
+      <div class="mod-sub">Fourier decomposition · Changepoints · MAPE · Holiday effects</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_10_prophet_forecasting.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_10_prophet_forecasting.html">Slides</a></div>
+  </div>
+
+  <div class="module-row">
+    <span class="mod-num">L11</span>
+    <div class="mod-body">
+      <div class="mod-title">Synthesis &amp; Capstone</div>
+      <div class="mod-sub">Connects all 10 models · Sprint preparation · Decision framework</div>
+    </div>
+    <div class="mod-links"><a class="chip chip-txt" href="md-viewer.html?file=lecture_notes/lecture_11_conclusion.md">Notes</a><a class="chip chip-qmd" href="slides/lecture_11_conclusion.html">Slides</a></div>
+  </div>
+
+</div>
+
+<!-- REFERENCE -->
+<div class="sec">
+  <span class="sec-num">02</span>
+  <h2>Reference Materials</h2>
+</div>
+
+<div class="ref-grid">
+  <a class="ref-card" href="simulations.html">
+    <div class="ref-card-title">Interactive Simulations</div>
+    <div class="ref-card-sub">Beta distribution explorer · Hill function saturation curve · Adjust parameters live</div>
+  </a>
+  <a class="ref-card" href="md-viewer.html?file=student/model_reference_card.md">
+    <div class="ref-card-title">Model Reference Card</div>
+    <div class="ref-card-sub">Every model in the materials: estimand, formula, assumptions, decision tree</div>
+  </a>
+  <a class="ref-card" href="md-viewer.html?file=student/quick_start_card.md">
+    <div class="ref-card-title">Quick Start Card</div>
+    <div class="ref-card-sub">5-step submission guide · Keyboard shortcuts · Troubleshooting</div>
+  </a>
+  <a class="ref-card" href="md-viewer.html?file=student/ai_agent_usage_guide.md">
+    <div class="ref-card-title">AI Agent Usage Guide</div>
+    <div class="ref-card-sub">What agents can do · Common errors by model · Verification habits</div>
+  </a>
+  <a class="ref-card" href="md-viewer.html?file=student/agentic_prompts_14_models.md">
+    <div class="ref-card-title">Agentic Prompts — Every Model</div>
+    <div class="ref-card-sub">Context · Build · Validation prompts for every homework</div>
+  </a>
+  <a class="ref-card" href="md-viewer.html?file=student/sprint_student_guide.md">
+    <div class="ref-card-title">Sprint Assessment Guide</div>
+    <div class="ref-card-sub">Response card questions · Group presentation · Timeline · Absences and late work</div>
+  </a>
+</div>
+
+<footer>
+  <span>Marketing Analytics · Northeastern University · Fall 2026</span>
+  <span>Questions → Canvas or sh.lee@northeastern.edu</span>
+</footer>
+
+</div>
+</body>
+</html>
